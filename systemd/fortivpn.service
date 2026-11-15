@@ -1,0 +1,11 @@
+[Unit]
+Description=FortiVPN tunnel (openfortivpn), started on demand
+StartLimitIntervalSec=300
+StartLimitBurst=3
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+ExecStart=/usr/bin/openfortivpn -c /etc/openfortivpn/config
+Restart=on-failure
+RestartSec=15
